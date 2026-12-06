@@ -98,3 +98,6 @@ tr.clicavel { cursor: pointer; } tr.clicavel:hover td { background: var(--bg3); 
 @media (max-width: 480px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g2 { grid-template-columns: minmax(0, 1fr); } .kpi b { font-size: 18px; } }
 .modal-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 50; padding: 16px; }
 .modal { max-width: 380px; width: 100%; }
+
+/* Fundo da tela de entrada: mosaico de painéis (preto, cinza e laranja) */
+.fundo-mosaico { background: #050506 url('/fundo-mosaico.svg') repeat; background-size: 720px 960px; }

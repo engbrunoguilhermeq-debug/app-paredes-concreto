@@ -38,8 +38,8 @@ export default function Login({ recuperando, onSenhaDefinida }: { recuperando: b
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 16 }}>
-      <div className="cartao" style={{ width: '100%', maxWidth: 380 }}>
+    <div className="fundo-mosaico" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 16 }}>
+      <div className="cartao" style={{ width: '100%', maxWidth: 380, boxShadow: '0 12px 40px rgba(0,0,0,.55)' }}>
         <div className="marca" style={{ padding: '0 0 16px' }}><img src="./logo-formapro.svg" alt="FormaPro" style={{ maxWidth: 240 }} /><small>Gestão de paredes de concreto</small></div>
         <h2 style={{ marginBottom: 14 }}>{recuperando ? 'Criar nova senha' : modo === 'entrar' ? 'Entrar' : modo === 'criar' ? 'Primeiro acesso' : 'Esqueci minha senha'}</h2>
         <form onSubmit={ev => { ev.preventDefault(); void enviar(); }}>

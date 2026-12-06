@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.svg', 'logo-formapro.svg'],
+      includeAssets: ['icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.svg', 'logo-formapro.svg', 'fundo-mosaico.svg'],
       manifest: {
         name: 'FormaPro',
         short_name: 'FormaPro',
