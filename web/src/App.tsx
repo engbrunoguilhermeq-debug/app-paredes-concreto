@@ -10,16 +10,18 @@ import Empreiteiros from './telas/Empreiteiros';
 import Feriados from './telas/Feriados';
 import Usuarios from './telas/Usuarios';
 import Login from './telas/Login';
+import Logo from './Logo';
 
-export type Rota = { tela: 'painel' | 'cronograma' | 'obras' | 'obra' | 'empreiteiros' | 'feriados' | 'usuarios'; obraId?: string };
+export type Rota = { tela: 'painel' | 'cronograma' | 'obras' | 'obra' | 'empreiteiros' | 'feriados' | 'usuarios'; sub?: string; obraId?: string };
 
-const MENU: { tela: Rota['tela']; nome: string; ico: string; admin?: boolean }[] = [
+type Item = { tela: Rota['tela']; nome: string; ico: string; admin?: boolean; subs?: { sub: string; nome: string; admin?: boolean }[] };
+const MENU: Item[] = [
   { tela: 'painel', nome: 'Painel', ico: '▦' },
-  { tela: 'cronograma', nome: 'Cronograma', ico: '▤' },
-  { tela: 'obras', nome: 'Obras', ico: '⌂' },
-  { tela: 'empreiteiros', nome: 'Empreiteiros', ico: '◎' },
-  { tela: 'feriados', nome: 'Feriados', ico: '◷' },
-  { tela: 'usuarios', nome: 'Usuários', ico: '◉', admin: true },
+  { tela: 'cronograma', nome: 'Planejamento', ico: '▤', subs: [{ sub: 'grafico', nome: 'Cronograma de formas' }, { sub: 'datas', nome: 'Datas por obra' }] },
+  { tela: 'obras', nome: 'Obras', ico: '⌂', subs: [{ sub: 'lista', nome: 'Lista de obras' }, { sub: 'nova', nome: 'Nova obra', admin: true }] },
+  { tela: 'empreiteiros', nome: 'Empreiteiros', ico: '◎', subs: [{ sub: 'cadastro', nome: 'Cadastro' }, { sub: 'lista', nome: 'Cadastrados' }] },
+  { tela: 'feriados', nome: 'Feriados', ico: '◷', subs: [{ sub: 'calendario', nome: 'Calendário' }, { sub: 'cadastro', nome: 'Cadastrar feriado', admin: true }] },
+  { tela: 'usuarios', nome: 'Usuários', ico: '◉', admin: true, subs: [{ sub: 'cadastro', nome: 'Cadastro' }, { sub: 'lista', nome: 'Cadastrados' }] },
 ];
 
 function Status() {
@@ -62,15 +64,23 @@ export default function App() {
 
   const ir = (r: Rota) => { setRota(r); setGaveta(false); window.scrollTo(0, 0); };
   const ativo = rota.tela === 'obra' ? 'obras' : rota.tela;
-  const menu = MENU.filter(m => !m.admin || e.perfil === 'admin');
+  const admin = e.perfil === 'admin';
+  const menu = MENU.filter(m => !m.admin || admin).map(m => ({ ...m, subs: m.subs?.filter(x => !x.admin || admin) }));
+  const abrir = (m: Item) => ir({ tela: m.tela, sub: m.subs?.[0]?.sub });
+  const sub = rota.sub ?? MENU.find(m => m.tela === rota.tela)?.subs?.[0]?.sub;
 
   return (
     <div className="app">
       {gaveta && <div className="gaveta-fundo" onClick={() => setGaveta(false)} />}
       <aside className={`lateral ${gaveta ? 'aberta' : ''}`}>
-        <div className="marca"><div className="logo">PC</div><div><b>Paredes de Concreto</b><small>Gestão de ciclos e formas</small></div></div>
+        <div className="marca"><Logo /><div><b>Paredes de Concreto</b><small>Gestão de ciclos e formas</small></div></div>
         {menu.map(m => (
-          <button key={m.tela} className={`nav ${ativo === m.tela ? 'ativo' : ''}`} onClick={() => ir({ tela: m.tela })}><span>{m.ico}</span>{m.nome}</button>
+          <div key={m.tela}>
+            <button className={`nav ${ativo === m.tela && !m.subs?.length ? 'ativo' : ''} ${ativo === m.tela && m.subs?.length ? 'grupo-ativo' : ''}`} onClick={() => abrir(m)}><span>{m.ico}</span>{m.nome}{m.subs?.length ? <span style={{ marginLeft: 'auto', fontSize: 11 }}>{ativo === m.tela ? '▾' : '▸'}</span> : null}</button>
+            {ativo === m.tela && m.subs?.map(x => (
+              <button key={x.sub} className={`nav subnav ${rota.tela === m.tela && sub === x.sub ? 'ativo' : ''}`} onClick={() => ir({ tela: m.tela, sub: x.sub })}>{x.nome}</button>
+            ))}
+          </div>
         ))}
         <div className="rodape">
           <div style={{ marginBottom: 10 }}><b style={{ color: 'var(--txt)' }}>{e.usuario?.nome || e.usuario?.email}</b><br />{nomePerfil(e.perfil)}</div>
@@ -85,12 +95,12 @@ export default function App() {
           <span className="perfil">{nomePerfil(e.perfil)}</span>
         </div>
         {rota.tela === 'painel' && <Painel ir={ir} />}
-        {rota.tela === 'cronograma' && <Cronograma ir={ir} />}
-        {rota.tela === 'obras' && <Obras ir={ir} />}
+        {rota.tela === 'cronograma' && <Cronograma ir={ir} sub={sub as 'grafico' | 'datas'} />}
+        {rota.tela === 'obras' && <Obras ir={ir} sub={sub as 'lista' | 'nova'} />}
         {rota.tela === 'obra' && rota.obraId && <ObraTela obraId={rota.obraId} ir={ir} />}
-        {rota.tela === 'empreiteiros' && <Empreiteiros />}
-        {rota.tela === 'feriados' && <Feriados />}
-        {rota.tela === 'usuarios' && e.perfil === 'admin' && <Usuarios />}
+        {rota.tela === 'empreiteiros' && <Empreiteiros sub={sub as 'cadastro' | 'lista'} />}
+        {rota.tela === 'feriados' && <Feriados sub={sub as 'calendario' | 'cadastro'} />}
+        {rota.tela === 'usuarios' && e.perfil === 'admin' && <Usuarios sub={sub as 'cadastro' | 'lista'} />}
       </main>
 
       {dlg && (
@@ -106,7 +116,7 @@ export default function App() {
       )}
       <nav className="mobile-nav">
         {menu.map(m => (
-          <button key={m.tela} className={ativo === m.tela ? 'ativo' : ''} onClick={() => ir({ tela: m.tela })}><span style={{ fontSize: 18 }}>{m.ico}</span>{m.nome}</button>
+          <button key={m.tela} className={ativo === m.tela ? 'ativo' : ''} onClick={() => abrir(m)}><span style={{ fontSize: 18 }}>{m.ico}</span>{m.nome}</button>
         ))}
       </nav>
     </div>

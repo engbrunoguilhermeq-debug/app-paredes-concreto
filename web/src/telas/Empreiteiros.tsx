@@ -15,18 +15,20 @@ const COR_SERV: Record<string, React.CSSProperties> = {
 
 const SERV = [['parede', 'Parede de concreto'], ['eletrica', 'Elétrica'], ['hidraulica', 'Hidráulica']] as const;
 
-export default function Empreiteiros() {
+export default function Empreiteiros({ sub }: { sub: 'cadastro' | 'lista' }) {
   const e = useEstado();
   const [n, setN] = useState({ nome: '', telefone: '', servicos: ['parede'] as string[] });
   const salvar = () => {
     if (!n.nome || !n.telefone) { avisar('Informe nome e telefone.'); return; }
     setEstado(s => { s.empreiteiros.push({ id: uid(), ...n }); }, 'Empreiteiro cadastrado');
     setN({ nome: '', telefone: '', servicos: ['parede'] });
+    void avisar(`Empreiteiro ${n.nome} cadastrado. Veja em Empreiteiros → Cadastrados.`);
   };
   return (
     <>
-      <div className="topo"><div><h1>Empreiteiros</h1><div className="sub">Cadastro mínimo: nome e telefone. Ranking e orçamentos entram na Etapa 4.</div></div></div>
-      <div className="grade g2">
+      <div className="topo"><div><h1>Empreiteiros · {sub === 'cadastro' ? 'Cadastro' : 'Cadastrados'}</h1><div className="sub">Cadastro mínimo: nome e telefone. Ranking e orçamentos entram na Etapa 4.</div></div></div>
+      <div className="grade" style={{ maxWidth: 820 }}>
+        {sub === 'cadastro' && (
         <div className="cartao">
           <h2>Novo empreiteiro</h2>
           <div className="campo" style={{ marginTop: 12 }}><label>Nome</label><input value={n.nome} onChange={ev => setN({ ...n, nome: ev.target.value })} /></div>
@@ -37,6 +39,8 @@ export default function Empreiteiros() {
           ))}
           <button className="btn pri" style={{ marginTop: 10, width: '100%' }} onClick={salvar}>Salvar</button>
         </div>
+        )}
+        {sub === 'lista' && (
         <div className="cartao">
           <h2>Cadastrados</h2>
           {e.empreiteiros.length === 0 ? <div className="vazio">Nenhum empreiteiro.</div> :
@@ -45,6 +49,7 @@ export default function Empreiteiros() {
                 <tr key={x.id}><td><b>{x.nome}</b></td><td style={{ whiteSpace: 'nowrap' }}>{fmtTel(x.telefone)}</td><td>{x.servicos.map(s => <span key={s} className="chip" style={COR_SERV[s]}>{SERV.find(v => v[0] === s)?.[1]}</span>)}</td><td>{e.funcionarios.filter(f => f.empreiteiroId === x.id).length}</td></tr>
               ))}</tbody></table>}
         </div>
+        )}
       </div>
     </>
   );

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supa, getManter, setManter } from '../supa';
+import Logo from '../Logo';
 
 export default function Login({ recuperando, onSenhaDefinida }: { recuperando: boolean; onSenhaDefinida: () => void }) {
   const [modo, setModo] = useState<'entrar' | 'criar' | 'esqueci'>('entrar');
@@ -42,7 +43,7 @@ export default function Login({ recuperando, onSenhaDefinida }: { recuperando: b
   return (
     <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 16 }}>
       <div className="cartao" style={{ width: '100%', maxWidth: 380 }}>
-        <div className="marca" style={{ padding: '0 0 16px' }}><div className="logo">PC</div><div><b>Paredes de Concreto</b><small>Gestão de ciclos e formas</small></div></div>
+        <div className="marca" style={{ padding: '0 0 16px' }}><Logo /><div><b>Paredes de Concreto</b><small>Gestão de ciclos e formas</small></div></div>
         <h2 style={{ marginBottom: 14 }}>{recuperando ? 'Criar nova senha' : modo === 'entrar' ? 'Entrar' : modo === 'criar' ? 'Primeiro acesso' : 'Esqueci minha senha'}</h2>
         <form onSubmit={ev => { ev.preventDefault(); void enviar(); }}>
           {!recuperando && <div className="campo"><label htmlFor="em">E-mail corporativo</label><input id="em" type="email" autoComplete="email" required value={email} onChange={ev => setEmail(ev.target.value)} /></div>}

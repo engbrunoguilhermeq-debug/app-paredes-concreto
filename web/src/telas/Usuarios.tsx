@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { supa } from '../supa';
 import { useEstado, PERFIS, nomePerfil, avisar, type Usuario, type Perfil } from '../store';
 
-export default function Usuarios() {
+export default function Usuarios({ sub }: { sub: 'cadastro' | 'lista' }) {
   const e = useEstado();
   const [lista, setLista] = useState<Usuario[]>([]);
   const [n, setN] = useState({ email: '', nome: '', perfil: 'estagiario' as Perfil, obras: [] as string[] });
@@ -15,7 +15,7 @@ export default function Usuarios() {
     if (!email.includes('@')) { void avisar('Informe um e-mail válido.'); return; }
     const { error } = await supa.from('usuarios_app').upsert({ email, nome: n.nome, perfil: n.perfil, obras: n.obras, ativo: true });
     if (error) { void avisar('Não foi possível salvar: ' + error.message); return; }
-    setN({ email: '', nome: '', perfil: 'estagiario', obras: [] }); void carregar();
+    setN({ email: '', nome: '', perfil: 'estagiario', obras: [] }); void carregar(); void avisar(`Usuário ${email} cadastrado. Ele já pode fazer o Primeiro acesso.`);
   };
   const alterar = async (u: Usuario, campos: Partial<Usuario>) => {
     if (campos.aprova_manutencao) await supa.from('usuarios_app').update({ aprova_manutencao: false }).neq('email', u.email);
@@ -30,9 +30,10 @@ export default function Usuarios() {
 
   return (
     <>
-      <div className="topo"><div><h1>Usuários</h1><div className="sub">Só quem estiver nesta lista consegue entrar. Depois de cadastrado, a pessoa usa "Primeiro acesso" na tela de login com o mesmo e-mail.</div></div></div>
+      <div className="topo"><div><h1>Usuários · {sub === 'cadastro' ? 'Cadastro' : 'Cadastrados'}</h1><div className="sub">Só quem estiver nesta lista consegue entrar. Depois de cadastrado, a pessoa usa "Primeiro acesso" na tela de login com o mesmo e-mail.</div></div></div>
       {erro && <div className="aviso" style={{ marginBottom: 12 }}>{erro}</div>}
-      <div className="grade g2">
+      <div className="grade" style={{ maxWidth: 820 }}>
+        {sub === 'cadastro' && (
         <div className="cartao">
           <h2>Novo usuário</h2>
           <div className="campo" style={{ marginTop: 12 }}><label>E-mail corporativo</label><input type="email" value={n.email} onChange={ev => setN({ ...n, email: ev.target.value })} /></div>
@@ -41,6 +42,8 @@ export default function Usuarios() {
           {(n.perfil === 'engenheiro' || n.perfil === 'estagiario') && <div className="campo"><label>Obras que pode ver</label>{obrasCheck(n.obras, v => setN({ ...n, obras: v }))}</div>}
           <button className="btn pri" style={{ width: '100%' }} onClick={() => void salvar()}>Cadastrar</button>
         </div>
+        )}
+        {sub === 'lista' && (
         <div className="cartao">
           <h2>Cadastrados</h2>
           <table style={{ marginTop: 8 }}><thead><tr><th>Usuário</th><th>Perfil</th><th>Obras</th><th>Opções</th></tr></thead>
@@ -58,6 +61,7 @@ export default function Usuarios() {
             ))}</tbody></table>
           <div className="sub" style={{ marginTop: 8 }}>Perfis: {PERFIS.map(p => nomePerfil(p.id)).join(' · ')}</div>
         </div>
+        )}
       </div>
     </>
   );

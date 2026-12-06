@@ -103,3 +103,6 @@ tr.clicavel { cursor: pointer; } tr.clicavel:hover td { background: var(--bg3); 
   .so-celular { display: inline-flex; }
   .lateral.aberta { display: flex; position: fixed; left: 0; top: 0; bottom: 0; width: 260px; z-index: 40; height: 100%; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
 }
+.nav.subnav { padding: 7px 12px 7px 38px; font-size: 14px; }
+.nav.grupo-ativo { color: var(--txt); font-weight: 600; }
+.marca .logo-svg { flex: none; }
