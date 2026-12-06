@@ -1,0 +1,20 @@
+import { gerarSequencia, calcularObra, porSemana, cronogramaJogos, nomeDia } from '../web/src/engine/plano';
+import { Calendario, feriadosPadrao, fmt } from '../web/src/engine/calendario';
+import { OBRAS_SEED, JOGOS_SEED } from '../web/src/engine/seed';
+const fer = feriadosPadrao(2026, 2030);
+const sc = structuredClone(OBRAS_SEED[0]);
+const cal = new Calendario(fer, sc.cidade, sc.uf);
+const seq = gerarSequencia(sc);
+console.log('slots', seq.length);
+seq.filter(s=>s.platibandas||s.novaFase||s.pavimento===0).forEach(s=>console.log(s.idx,s.bloco,'f'+s.fase,'pav',s.pavimento,s.ciclo,'plat',s.platibandas,'nova',s.novaFase));
+const r = calcularObra(sc, cal, '2026-11-01');
+console.log('base fim', fmt(r.fimBase), 'plano', fmt(r.fimPlano));
+porSemana(r.linhaBase).slice(0,8).forEach(([w,l])=>console.log(w, l.map(s=>`${nomeDia(s.data)} ${s.bloco}${s.pavimento}-${s.ciclo}${s.platibandas?'+P':''}`).join(', ')));
+console.log(r.liberacaoModulos);
+// simula registros: 10 concretagens nas 3 primeiras semanas reais
+const reg = r.linhaBase.slice(0,7).map((s,i)=>({id:'r'+i,data:s.data,blocoId:s.blocoId,pavimento:s.pavimento,ciclo:s.ciclo,platibanda:false,vazamento:false}));
+sc.concretagens = reg;
+const r2 = calcularObra(sc, cal, r.linhaBase[6].data);
+console.log('feitas',r2.feitas,'ritmo',r2.ritmoReal?.toFixed(2),'plano',fmt(r2.fimPlano),'tend',fmt(r2.fimTendencia),'desvio',r2.desvioDias);
+const cr = cronogramaJogos(OBRAS_SEED, JOGOS_SEED, o=>new Calendario(fer,o.cidade,o.uf), '2026-12-05');
+cr.forEach(j=>console.log(j.jogo.nome, j.barras.map(b=>`${b.obra.nome} ${fmt(b.inicio)}→${fmt(b.fim)} conf ${b.conflitoDias}`).join(' | ')));
