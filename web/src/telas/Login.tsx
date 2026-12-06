@@ -53,7 +53,7 @@ export default function Login({ recuperando, onSenhaDefinida }: { recuperando: b
             : <a style={{ color: 'var(--lar2)', cursor: 'pointer' }} onClick={() => { setModo('criar'); setMsg(null); }}>Primeiro acesso</a>}
           {modo === 'entrar' && <a style={{ color: 'var(--txt2)', cursor: 'pointer' }} onClick={() => { setModo('esqueci'); setMsg(null); }}>Esqueci a senha</a>}
         </div>}
-        <div className="sub" style={{ marginTop: 16 }}>Só entra quem foi cadastrado por um administrador. O login pela conta Microsoft entra quando a TI liberar.</div>
+        <div className="sub" style={{ marginTop: 16 }}>Só entra quem foi cadastrado por um administrador.</div>
       </div>
     </div>
   );
