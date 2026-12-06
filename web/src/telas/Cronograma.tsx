@@ -3,7 +3,7 @@ import { useEstado, setEstado, pode, obrasVisiveis } from '../store';
 import { useCronograma } from '../calculo';
 import { addDias, difDias, fmt, hoje, toD } from '../engine/calendario';
 
-const CORES = ['#ff7a1a', '#b8b8c0', '#ffb070', '#7d7d86', '#d9531e', '#e6e6ea'];
+const CORES = ['#F26B1D', '#b8b8c0', '#ffb070', '#7d7d86', '#d9531e', '#e6e6ea'];
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
 export default function Cronograma({ ir, sub }: { ir: (r: Rota) => void; sub: 'grafico' | 'datas' }) {
@@ -76,7 +76,7 @@ export default function Cronograma({ ir, sub }: { ir: (r: Rota) => void; sub: 'g
               </g>
             );
           })}
-          {hj >= ini && hj <= fim && <><line x1={x(hj)} y1={CAB - 6} x2={x(hj)} y2={alt} stroke="#ff7a1a" strokeWidth="2" /><text x={x(hj) + 4} y={alt - 4} fill="#ff7a1a" fontSize="11">hoje</text></>}
+          {hj >= ini && hj <= fim && <><line x1={x(hj)} y1={CAB - 6} x2={x(hj)} y2={alt} stroke="#F26B1D" strokeWidth="2" /><text x={x(hj) + 4} y={alt - 4} fill="#F26B1D" fontSize="11">hoje</text></>}
         </svg>
       </div>
       <div className="sub" style={{ marginTop: 8 }}>≈ obra sem cadastro completo: datas aproximadas lidas do cronograma atual. Ao completar o cadastro, o app calcula as datas pelos ciclos.</div>

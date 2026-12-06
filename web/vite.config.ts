@@ -10,8 +10,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon-192.png', 'icon-512.png'],
       manifest: {
-        name: 'Paredes de Concreto',
-        short_name: 'Paredes',
+        name: 'FormaPro – Gestão de paredes de concreto',
+        short_name: 'FormaPro',
         description: 'Gestão de ciclos, formas e planejamento de paredes de concreto',
         theme_color: '#0f0f10',
         background_color: '#0f0f10',

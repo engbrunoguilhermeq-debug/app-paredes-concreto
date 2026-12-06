@@ -73,7 +73,7 @@ export default function App() {
     <div className="app">
       {gaveta && <div className="gaveta-fundo" onClick={() => setGaveta(false)} />}
       <aside className={`lateral ${gaveta ? 'aberta' : ''}`}>
-        <div className="marca"><Logo /><div><b>Paredes de Concreto</b><small>Gestão de ciclos e formas</small></div></div>
+        <div className="marca"><Logo tam={17} /></div>
         {menu.map(m => (
           <div key={m.tela}>
             <button className={`nav ${ativo === m.tela && !m.subs?.length ? 'ativo' : ''} ${ativo === m.tela && m.subs?.length ? 'grupo-ativo' : ''}`} onClick={() => abrir(m)}><span>{m.ico}</span>{m.nome}{m.subs?.length ? <span style={{ marginLeft: 'auto', fontSize: 11 }}>{ativo === m.tela ? '▾' : '▸'}</span> : null}</button>

@@ -1,15 +1,16 @@
 :root {
   --bg: #0f0f10; --bg2: #18181a; --bg3: #222225; --linha: #2e2e32;
   --txt: #ececec; --txt2: #a3a3a8; --txt3: #6e6e74;
-  --lar: #ff7a1a; --lar2: #ff9a4d; --lar-esc: #3a2412;
+  --lar: #F26B1D; --lar2: #FF8A4A; --lar-esc: #3A1F10;
   --ok: #3ecf8e; --alerta: #f5c542; --erro: #ef4444;
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --titulo: 'Space Grotesk', Inter, system-ui, sans-serif;
   color: var(--txt); background: var(--bg); color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); font-size: 15px; -webkit-tap-highlight-color: transparent; }
 button, input, select, textarea { font: inherit; color: inherit; }
-h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -.01em; }
+h1, h2, h3 { margin: 0; font-family: var(--titulo); font-weight: 700; letter-spacing: -.01em; }
 h1 { font-size: 22px; } h2 { font-size: 18px; } h3 { font-size: 15px; color: var(--txt2); font-weight: 600; }
 
 .app { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
@@ -106,3 +107,10 @@ tr.clicavel { cursor: pointer; } tr.clicavel:hover td { background: var(--bg3); 
 .nav.subnav { padding: 7px 12px 7px 38px; font-size: 14px; }
 .nav.grupo-ativo { color: var(--txt); font-weight: 600; }
 .marca .logo-svg { flex: none; }
+.logo-fp { display: flex; flex-direction: column; gap: 6px; }
+.logo-sub { font-size: 11px; color: #8A8A90; }
+.lateral .marca { padding: 4px 8px 20px; }
+.mosaico { position: fixed; inset: 0; z-index: 0; }
+.tela-login { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 16px; overflow: hidden; background: #050506; }
+.tela-login .cartao { position: relative; z-index: 1; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+.kpi b, .selo, .btn.pri { font-family: inherit; }
