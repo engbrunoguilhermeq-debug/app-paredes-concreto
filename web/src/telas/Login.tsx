@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { supa } from '../supa';
+import { supa, getManter, setManter } from '../supa';
 
 export default function Login({ recuperando, onSenhaDefinida }: { recuperando: boolean; onSenhaDefinida: () => void }) {
   const [modo, setModo] = useState<'entrar' | 'criar' | 'esqueci'>('entrar');
@@ -8,6 +8,7 @@ export default function Login({ recuperando, onSenhaDefinida }: { recuperando: b
   const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [ver, setVer] = useState(false);
+  const [manter, setManterLocal] = useState(getManter());
   const volta = window.location.origin + window.location.pathname;
 
   const enviar = async () => {
@@ -19,6 +20,7 @@ export default function Login({ recuperando, onSenhaDefinida }: { recuperando: b
         if (error) throw error;
         setMsg({ ok: true, t: 'Senha alterada.' }); onSenhaDefinida();
       } else if (modo === 'entrar') {
+        setManter(manter);
         const { error } = await supa.auth.signInWithPassword({ email: em, password: senha });
         if (error) throw error;
       } else if (modo === 'criar') {
@@ -45,6 +47,7 @@ export default function Login({ recuperando, onSenhaDefinida }: { recuperando: b
         <form onSubmit={ev => { ev.preventDefault(); void enviar(); }}>
           {!recuperando && <div className="campo"><label htmlFor="em">E-mail corporativo</label><input id="em" type="email" autoComplete="email" required value={email} onChange={ev => setEmail(ev.target.value)} /></div>}
           {(recuperando || modo !== 'esqueci') && <div className="campo"><label htmlFor="se">{recuperando || modo === 'criar' ? 'Nova senha (mín. 8 caracteres)' : 'Senha'}</label><input id="se" type={ver ? 'text' : 'password'} autoComplete={modo === 'entrar' ? 'current-password' : 'new-password'} required value={senha} onChange={ev => setSenha(ev.target.value)} /><div className="linha-chk"><input id="versenha" type="checkbox" checked={ver} onChange={ev => setVer(ev.target.checked)} /><label htmlFor="versenha">Mostrar senha</label></div></div>}
+          {!recuperando && modo === 'entrar' && <div className="linha-chk" style={{ marginTop: -6, marginBottom: 10 }}><input id="manter" type="checkbox" checked={manter} onChange={ev => setManterLocal(ev.target.checked)} /><label htmlFor="manter">Manter conectado neste aparelho</label></div>}
           {msg && <div className="aviso" style={{ marginBottom: 12, background: msg.ok ? '#12301f' : '#3a1414', color: msg.ok ? 'var(--ok)' : 'var(--erro)' }}>{msg.t}</div>}
           <button className="btn pri" style={{ width: '100%' }} disabled={carregando}>{carregando ? 'Aguarde…' : recuperando ? 'Salvar senha' : modo === 'entrar' ? 'Entrar' : modo === 'criar' ? 'Criar acesso' : 'Enviar link'}</button>
         </form>
