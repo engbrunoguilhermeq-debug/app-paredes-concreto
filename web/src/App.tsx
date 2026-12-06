@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supa } from './supa';
-import { useEstado, useDialogo, useStatus, carregarUsuario, sincronizar, sair, nomePerfil } from './store';
+import { useEstado, useDialogo, useStatus, carregarUsuario, sincronizar, sair, nomePerfil, perguntar } from './store';
 import Painel from './telas/Painel';
 import Cronograma from './telas/Cronograma';
 import ObraTela from './telas/ObraTela';
@@ -35,6 +35,7 @@ export default function App() {
   const [recuperando, setRecuperando] = useState(false);
   const [semAcesso, setSemAcesso] = useState(false);
   const [rota, setRota] = useState<Rota>({ tela: 'painel' });
+  const [gaveta, setGaveta] = useState(false);
 
   useEffect(() => {
     supa.auth.getSession().then(({ data }) => setSessao(data.session));
@@ -59,22 +60,27 @@ export default function App() {
     </div>
   );
 
-  const ir = (r: Rota) => { setRota(r); window.scrollTo(0, 0); };
+  const ir = (r: Rota) => { setRota(r); setGaveta(false); window.scrollTo(0, 0); };
   const ativo = rota.tela === 'obra' ? 'obras' : rota.tela;
   const menu = MENU.filter(m => !m.admin || e.perfil === 'admin');
 
   return (
     <div className="app">
-      <aside className="lateral">
+      {gaveta && <div className="gaveta-fundo" onClick={() => setGaveta(false)} />}
+      <aside className={`lateral ${gaveta ? 'aberta' : ''}`}>
         <div className="marca"><div className="logo">PC</div><div><b>Paredes de Concreto</b><small>Gestão de ciclos e formas</small></div></div>
         {menu.map(m => (
           <button key={m.tela} className={`nav ${ativo === m.tela ? 'ativo' : ''}`} onClick={() => ir({ tela: m.tela })}><span>{m.ico}</span>{m.nome}</button>
         ))}
-        <div className="rodape">{e.usuario?.nome || e.usuario?.email}<br />{nomePerfil(e.perfil)}<br /><a style={{ color: 'var(--lar2)', cursor: 'pointer' }} onClick={() => void sair()}>Sair</a></div>
+        <div className="rodape">
+          <div style={{ marginBottom: 10 }}><b style={{ color: 'var(--txt)' }}>{e.usuario?.nome || e.usuario?.email}</b><br />{nomePerfil(e.perfil)}</div>
+          <button className="btn" style={{ width: '100%' }} onClick={() => void perguntar('Sair do app neste aparelho? Registros ainda não sincronizados serão perdidos.').then(ok => { if (ok) void sair(); })}>⎋ Sair</button>
+        </div>
       </aside>
 
       <main className="conteudo">
         <div className="topo" style={{ marginBottom: 8, justifyContent: 'flex-end' }}>
+          <button className="btn peq so-celular" style={{ marginRight: 'auto' }} onClick={() => setGaveta(true)} aria-label="Abrir menu">☰ Menu</button>
           <Status />
           <span className="perfil">{nomePerfil(e.perfil)}</span>
         </div>
@@ -85,9 +91,6 @@ export default function App() {
         {rota.tela === 'empreiteiros' && <Empreiteiros />}
         {rota.tela === 'feriados' && <Feriados />}
         {rota.tela === 'usuarios' && e.perfil === 'admin' && <Usuarios />}
-        <div className="sub" style={{ marginTop: 30, textAlign: 'center' }} >
-          <a style={{ cursor: 'pointer' }} onClick={() => void sair()}>Sair ({e.usuario?.email})</a>
-        </div>
       </main>
 
       {dlg && (

@@ -97,3 +97,9 @@ tr.clicavel { cursor: pointer; } tr.clicavel:hover td { background: var(--bg3); 
 @media (max-width: 480px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g2 { grid-template-columns: minmax(0, 1fr); } .kpi b { font-size: 18px; } }
 .modal-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 50; padding: 16px; }
 .modal { max-width: 380px; width: 100%; }
+.so-celular { display: none; }
+.gaveta-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 30; }
+@media (max-width: 860px) {
+  .so-celular { display: inline-flex; }
+  .lateral.aberta { display: flex; position: fixed; left: 0; top: 0; bottom: 0; width: 260px; z-index: 40; height: 100%; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+}
