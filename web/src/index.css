@@ -114,3 +114,4 @@ tr.clicavel { cursor: pointer; } tr.clicavel:hover td { background: var(--bg3); 
 .tela-login { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 16px; overflow: hidden; background: #050506; }
 .tela-login .cartao { position: relative; z-index: 1; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
 .kpi b, .selo, .btn.pri { font-family: inherit; }
+.cen-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; border-color: var(--lar); background: linear-gradient(0deg, rgba(242,107,29,.08), rgba(242,107,29,.08)), var(--bg2); position: sticky; top: 8px; z-index: 5; }

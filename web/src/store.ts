@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import type { Obra, Jogo, Empreiteiro, Funcionario, Feriado, Concretagem, DiaSemConcretagem, Chamada } from './engine/tipos';
+import type { Obra, Jogo, Empreiteiro, Funcionario, Feriado, Concretagem, DiaSemConcretagem, Chamada, Cenario } from './engine/tipos';
 import { OBRAS_SEED, JOGOS_SEED } from './engine/seed';
 import { feriadosPadrao } from './engine/calendario';
 import { supa } from './supa';
@@ -21,6 +21,7 @@ export interface Estado {
   empreiteiros: Empreiteiro[];
   funcionarios: Funcionario[];
   feriados: Feriado[];
+  cenarios: Cenario[];
 }
 
 type Doc = { colecao: string; id: string; dados: unknown; excluido?: boolean };
@@ -29,7 +30,7 @@ const K_CACHE = 'paredes-cache-v2', K_FILA = 'paredes-fila-v2', K_PULL = 'parede
 const ler = <T,>(k: string, d: T): T => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) as T : d; } catch { return d; } };
 const gravar = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sem storage */ } };
 
-const vazio = (): Estado => ({ perfil: 'estagiario', obras: [], jogos: [], empreiteiros: [], funcionarios: [], feriados: [] });
+const vazio = (): Estado => ({ perfil: 'estagiario', obras: [], jogos: [], empreiteiros: [], funcionarios: [], feriados: [], cenarios: [] });
 
 // ---------------- documentos <-> estado ----------------
 const chaveFer = (f: Feriado) => `${f.data}|${f.escopo}|${f.cidade ?? f.uf ?? ''}|${f.nome}`;
@@ -47,10 +48,11 @@ export function achatar(e: Estado): Map<string, Doc> {
   e.empreiteiros.forEach(x => put('empreiteiro', x.id, x));
   e.funcionarios.forEach(x => put('funcionario', x.id, x));
   e.feriados.forEach(f => put('feriado', chaveFer(f), f));
+  (e.cenarios ?? []).forEach(c => put('cenario', c.id, c));
   return m;
 }
 function montar(m: Map<string, Doc>, base: Estado): Estado {
-  const e: Estado = { ...base, obras: [], jogos: [], empreiteiros: [], funcionarios: [], feriados: [] };
+  const e: Estado = { ...base, obras: [], jogos: [], empreiteiros: [], funcionarios: [], feriados: [], cenarios: [] };
   const filhos: Doc[] = [];
   for (const d of m.values()) {
     const v = d.dados as Record<string, unknown>;
@@ -59,6 +61,7 @@ function montar(m: Map<string, Doc>, base: Estado): Estado {
     else if (d.colecao === 'empreiteiro') e.empreiteiros.push(v as unknown as Empreiteiro);
     else if (d.colecao === 'funcionario') e.funcionarios.push(v as unknown as Funcionario);
     else if (d.colecao === 'feriado') e.feriados.push(v as unknown as Feriado);
+    else if (d.colecao === 'cenario') e.cenarios.push(v as unknown as Cenario);
     else filhos.push(d);
   }
   const porId = new Map(e.obras.map(o => [o.id, o]));
@@ -71,11 +74,12 @@ function montar(m: Map<string, Doc>, base: Estado): Estado {
   }
   e.obras.sort((a, b) => (a.jogoId ?? '').localeCompare(b.jogoId ?? '') || (a.ordemNoJogo ?? 0) - (b.ordemNoJogo ?? 0));
   e.jogos.sort((a, b) => a.nome.localeCompare(b.nome));
+  e.cenarios.sort((a, b) => b.criadoEm.localeCompare(a.criadoEm));
   return e;
 }
 
 // ---------------- estado + fila de envio ----------------
-let estado: Estado = { ...ler<Estado>(K_CACHE, vazio()) };
+let estado: Estado = { ...vazio(), ...ler<Estado>(K_CACHE, vazio()) };
 let fila: Record<string, Doc> = ler(K_FILA, {});
 const usuarioCache = ler<Usuario | undefined>(K_USER, undefined);
 if (usuarioCache) { estado.usuario = usuarioCache; estado.perfil = usuarioCache.perfil; }
@@ -194,6 +198,10 @@ export const pode = {
   registrar: (_p: Perfil) => true,
   editarRegistro: (p: Perfil, dias: number) => p === 'admin' || dias <= 30,
   verTodas: (p: Perfil) => p === 'admin' || p === 'analista',
+  /** cenários hipotéticos: criar, editar e ver */
+  cenarios: (p: Perfil) => p === 'admin' || p === 'analista' || p === 'engenheiro',
+  /** aplicar um cenário ao planejamento atual */
+  aplicarCenario: (p: Perfil) => p === 'admin',
 };
 export function obrasVisiveis(e: Estado) {
   if (pode.verTodas(e.perfil) || !e.usuario?.obras?.length) return e.obras;

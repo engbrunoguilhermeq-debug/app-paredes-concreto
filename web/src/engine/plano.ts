@@ -223,3 +223,20 @@ export function porSemana(lista: SlotDatado[]) {
 }
 
 export const nomeDia = (s: string) => ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][diaSemana(s)];
+
+/** Aplica as alterações de um cenário sobre as obras (sem mexer no original). */
+export function aplicarCenario(obras: import('./tipos').Obra[], alt: Record<string, import('./tipos').AltObra>) {
+  return obras.map(o => {
+    const a = alt[o.id];
+    if (!a) return o;
+    const n = { ...o };
+    if (a.dataInicioObra !== undefined) n.dataInicioObra = a.dataInicioObra ?? undefined;
+    if (a.jogoId !== undefined) n.jogoId = a.jogoId ?? undefined;
+    if (a.ordemNoJogo !== undefined) n.ordemNoJogo = a.ordemNoJogo;
+    if (a.inicioForma) {
+      if (n.manual) { const dur = difDias(n.manual.inicioForma, n.manual.fimForma); n.manual = { inicioForma: a.inicioForma, fimForma: addDias(a.inicioForma, dur) }; }
+      else n.dataInicioForma = a.inicioForma;
+    }
+    return n;
+  });
+}

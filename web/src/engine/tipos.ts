@@ -96,3 +96,17 @@ export interface Slot {
 }
 
 export interface SlotDatado extends Slot { data: string }
+
+// ---------------- Cenários hipotéticos de planejamento ----------------
+export interface AltObra { dataInicioObra?: string | null; inicioForma?: string; jogoId?: string | null; ordemNoJogo?: number }
+export interface Cenario {
+  id: string;
+  nome: string;
+  criadoPor: string;
+  criadoEm: string;
+  atualizadoEm: string;
+  status: 'aberto' | 'aplicado';
+  aplicadoEm?: string;
+  aplicadoPor?: string;
+  alteracoes: Record<string, AltObra>;
+}
