@@ -6,7 +6,7 @@ import { addDias, difDias, fmt, hoje, toD } from '../engine/calendario';
 const CORES = ['#F26B1D', '#b8b8c0', '#ffb070', '#7d7d86', '#d9531e', '#e6e6ea'];
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
-export default function Cronograma({ ir, sub }: { ir: (r: Rota) => void; sub: 'grafico' | 'datas' }) {
+export default function Cronograma({ ir }: { ir: (r: Rota) => void }) {
   const e = useEstado();
   const vis = new Set(obrasVisiveis(useEstado()).map(o => o.id));
   const cron = useCronograma().map(j => ({ ...j, barras: j.barras.filter(b => vis.has(b.obra.id)) })).filter(j => j.barras.length);
@@ -42,8 +42,8 @@ export default function Cronograma({ ir, sub }: { ir: (r: Rota) => void; sub: 'g
 
   return (
     <>
-      {sub === 'grafico' && <>
-      <div className="topo"><div><h1>Cronograma de formas</h1><div className="sub">Barras = forma em execução (término pelo plano) · ● início da obra · vermelho = atraso causado pela obra anterior · tracejado = tendência</div></div></div>
+      <>
+      <div className="topo"><div><h1>Planejamento</h1><h2 style={{ marginTop: 10 }}>Cronograma de formas</h2><div className="sub">Barras = forma em execução (término pelo plano) · ● início da obra · vermelho = atraso causado pela obra anterior · tracejado = tendência</div></div></div>
       <div className="gantt">
         <svg width={larg} height={alt}>
           <defs>
@@ -81,9 +81,9 @@ export default function Cronograma({ ir, sub }: { ir: (r: Rota) => void; sub: 'g
       </div>
       <div className="sub" style={{ marginTop: 8 }}>≈ obra sem cadastro completo: datas aproximadas lidas do cronograma atual. Ao completar o cadastro, o app calcula as datas pelos ciclos.</div>
 
-      </>}
-      {sub === 'datas' && <>
-      <div className="topo"><div><h1>Datas por obra</h1><div className="sub">{admin ? 'Altere as datas de início das obras que ainda não começaram.' : 'Somente o administrador altera as datas.'}</div></div></div>
+      </>
+      <>
+      <div className="topo" style={{ marginTop: 26 }}><div><h2>Datas por obra</h2><div className="sub">{admin ? 'Altere as datas de início das obras que ainda não começaram.' : 'Somente o administrador altera as datas.'}</div></div></div>
       <div className="cartao" style={{ overflowX: 'auto' }}>
         <table>
           <thead><tr><th>Jogo</th><th>Obra</th><th>Início da obra</th><th>Início desejado da forma</th><th>Início pelo plano</th><th>Término plano</th><th>Término tendência</th><th>Atraso por conflito</th></tr></thead>
@@ -104,7 +104,7 @@ export default function Cronograma({ ir, sub }: { ir: (r: Rota) => void; sub: 'g
           </tbody>
         </table>
       </div>
-      </>}
+      </>
     </>
   );
 }

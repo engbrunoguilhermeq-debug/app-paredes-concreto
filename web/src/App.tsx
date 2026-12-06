@@ -17,7 +17,7 @@ export type Rota = { tela: 'painel' | 'cronograma' | 'obras' | 'obra' | 'empreit
 type Item = { tela: Rota['tela']; nome: string; ico: string; admin?: boolean; subs?: { sub: string; nome: string; admin?: boolean }[] };
 const MENU: Item[] = [
   { tela: 'painel', nome: 'Painel', ico: '▦' },
-  { tela: 'cronograma', nome: 'Planejamento', ico: '▤', subs: [{ sub: 'grafico', nome: 'Cronograma de formas' }, { sub: 'datas', nome: 'Datas por obra' }] },
+  { tela: 'cronograma', nome: 'Planejamento', ico: '▤' },
   { tela: 'obras', nome: 'Obras', ico: '⌂', subs: [{ sub: 'lista', nome: 'Lista de obras' }, { sub: 'nova', nome: 'Nova obra', admin: true }] },
   { tela: 'empreiteiros', nome: 'Empreiteiros', ico: '◎', subs: [{ sub: 'cadastro', nome: 'Cadastro' }, { sub: 'lista', nome: 'Cadastrados' }] },
   { tela: 'feriados', nome: 'Feriados', ico: '◷', subs: [{ sub: 'calendario', nome: 'Calendário' }, { sub: 'cadastro', nome: 'Cadastrar feriado', admin: true }] },
@@ -95,7 +95,7 @@ export default function App() {
           <span className="perfil">{nomePerfil(e.perfil)}</span>
         </div>
         {rota.tela === 'painel' && <Painel ir={ir} />}
-        {rota.tela === 'cronograma' && <Cronograma ir={ir} sub={sub as 'grafico' | 'datas'} />}
+        {rota.tela === 'cronograma' && <Cronograma ir={ir} />}
         {rota.tela === 'obras' && <Obras ir={ir} sub={sub as 'lista' | 'nova'} />}
         {rota.tela === 'obra' && rota.obraId && <ObraTela obraId={rota.obraId} ir={ir} />}
         {rota.tela === 'empreiteiros' && <Empreiteiros sub={sub as 'cadastro' | 'lista'} />}
