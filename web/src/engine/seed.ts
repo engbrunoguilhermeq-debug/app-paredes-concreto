@@ -20,7 +20,7 @@ const blocoAC = (id: string, nome: string, ordem: number): Bloco => ({
   ],
 });
 
-const vazia = { concretagens: [], semConcretagem: [], chamada: [] };
+const vazia = () => ({ concretagens: [], semConcretagem: [], chamada: [] });
 
 /** Santa Chiara: cadastro completo. Datas de forma das demais obras lidas do cronograma atual (aprox.). */
 export const OBRAS_SEED: Obra[] = [
@@ -41,7 +41,7 @@ export const OBRAS_SEED: Obra[] = [
       blocoAC('b107A', 'A', 2),
       blocoAC('b107C', 'C', 3),
     ],
-    ...vazia,
+    ...vazia(),
   },
   m('o1282', '128-2', 'Portal Domus 2', 'j1', 1, '2026-11-01', '2027-02-02', '2027-11-07'),
   m('o1281e2', '128-1', 'Portal Domus 1 – Etapa 2', 'j1', 2, undefined, '2027-11-16', '2028-04-03'),
@@ -58,6 +58,6 @@ function m(id: string, cod: string, nome: string, jogoId: string, ordem: number,
   return {
     id, codigoHcs: cod, nome, cidade: 'Curitiba', uf: 'PR', tipologia: 'Tipologia 01', jogoId, ordemNoJogo: ordem,
     dataInicioObra: inicioObra, modo: 'pavimento_completo', curva: 'transicao', blocos: [],
-    manual: { inicioForma: ini, fimForma: fim }, ...vazia,
+    manual: { inicioForma: ini, fimForma: fim }, ...vazia(),
   };
 }

@@ -1,5 +1,5 @@
 import type { Rota } from '../App';
-import { useEstado, setEstado, pode } from '../store';
+import { useEstado, setEstado, pode, obrasVisiveis } from '../store';
 import { useCronograma } from '../calculo';
 import { addDias, difDias, fmt, hoje, toD } from '../engine/calendario';
 
@@ -8,7 +8,8 @@ const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'o
 
 export default function Cronograma({ ir }: { ir: (r: Rota) => void }) {
   const e = useEstado();
-  const cron = useCronograma();
+  const vis = new Set(obrasVisiveis(useEstado()).map(o => o.id));
+  const cron = useCronograma().map(j => ({ ...j, barras: j.barras.filter(b => vis.has(b.obra.id)) })).filter(j => j.barras.length);
   const hj = hoje();
   const barras = cron.flatMap(j => j.barras);
   if (!barras.length) return <div className="cartao vazio">Sem obras no cronograma.</div>;

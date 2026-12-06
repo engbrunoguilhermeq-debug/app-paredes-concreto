@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useEstado, setEstado, pode, resetar, perguntar } from '../store';
+import { useEstado, setEstado, pode } from '../store';
 import { fmt, diaSemana } from '../engine/calendario';
 import { nomeDia } from '../engine/plano';
 
@@ -30,10 +30,6 @@ export default function Feriados() {
           <div className="campo"><label>Nome</label><input value={n.nome} onChange={ev => setN({ ...n, nome: ev.target.value })} /></div>
           <div className="campo"><label>Cidade (igual ao cadastro da obra)</label><input value={n.cidade} onChange={ev => setN({ ...n, cidade: ev.target.value })} /></div>
           <button className="btn pri" disabled={!admin || !n.data || !n.nome} style={{ width: '100%' }} onClick={() => { setEstado(s => { s.feriados.push({ data: n.data, nome: n.nome, escopo: 'municipal', cidade: n.cidade, uf: 'PR' }); }, 'Feriado cadastrado'); setN({ ...n, data: '', nome: '' }); }}>Adicionar</button>
-          <hr style={{ border: 0, borderTop: '1px solid var(--linha)', margin: '20px 0' }} />
-          <h3>Dados de teste</h3>
-          <div className="sub" style={{ margin: '6px 0 10px' }}>Apaga tudo o que foi registrado neste aparelho e volta ao cadastro inicial.</div>
-          <button className="btn perigo" disabled={!admin} onClick={() => perguntar('Apagar todos os dados deste aparelho?').then(ok => ok && resetar())}>Restaurar dados iniciais</button>
         </div>
       </div>
     </>

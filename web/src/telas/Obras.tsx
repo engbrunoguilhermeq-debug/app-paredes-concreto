@@ -1,5 +1,5 @@
 import type { Rota } from '../App';
-import { useEstado, setEstado, pode, uid } from '../store';
+import { useEstado, setEstado, pode, uid, obrasVisiveis } from '../store';
 import { temCadastro } from '../calculo';
 import { fmt } from '../engine/calendario';
 
@@ -22,7 +22,7 @@ export default function Obras({ ir }: { ir: (r: Rota) => void }) {
         <table>
           <thead><tr><th>Código</th><th>Obra</th><th>Cidade</th><th>Jogo</th><th>Início da obra</th><th>Cadastro</th><th>Registros</th></tr></thead>
           <tbody>
-            {e.obras.map(o => (
+            {obrasVisiveis(e).map(o => (
               <tr key={o.id} className="clicavel" onClick={() => ir({ tela: 'obra', obraId: o.id })}>
                 <td>{o.codigoHcs || '—'}</td><td><b>{o.nome}</b></td><td>{o.cidade}</td>
                 <td>{e.jogos.find(j => j.id === o.jogoId)?.nome ?? '—'}</td>

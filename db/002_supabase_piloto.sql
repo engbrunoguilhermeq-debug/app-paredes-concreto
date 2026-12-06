@@ -1,0 +1,10 @@
+-- Aplicado no Supabase (projeto app-paredes-concreto, sa-east-1) em 06/12/2026.
+-- Modelo do piloto: documentos sincronizados (offline-first) + usuários autorizados.
+-- O modelo relacional completo (001) será usado na integração com o HCS.
+--
+-- Tabelas: usuarios_app, docs, historico
+-- Funções (schema privado): meu_perfil(), docs_carimbo()
+-- Regras (RLS):
+--   docs      – leitura/gravação só para e-mails ativos em usuarios_app (sem exclusão física)
+--   usuarios  – leitura para autorizados; inclusão/alteração/remoção só administrador
+--   historico – leitura só administrador (valor anterior de cada alteração)

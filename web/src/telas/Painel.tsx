@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import type { Rota } from '../App';
-import { useEstado } from '../store';
+import { useEstado, obrasVisiveis } from '../store';
 import { calDe, temCadastro, classeDesvio, txtDesvio, useCronograma } from '../calculo';
 import { calcularObra, nomeDia } from '../engine/plano';
 import { fmt, hoje, difDias } from '../engine/calendario';
@@ -9,8 +9,9 @@ export default function Painel({ ir }: { ir: (r: Rota) => void }) {
   const e = useEstado();
   const hj = hoje();
   const cron = useCronograma();
-  const ativas = useMemo(() => e.obras.filter(temCadastro).map(o => ({ o, r: calcularObra(o, calDe(o, e.feriados), hj) })), [e.obras, e.feriados, hj]);
-  const conflitos = cron.flatMap(j => j.barras.filter(b => b.conflitoDias > 0).map(b => ({ jogo: j.jogo.nome, b })));
+  const ativas = useMemo(() => obrasVisiveis(e).filter(temCadastro).map(o => ({ o, r: calcularObra(o, calDe(o, e.feriados), hj) })), [e.obras, e.feriados, hj]);
+  const vis = new Set(obrasVisiveis(e).map(o => o.id));
+  const conflitos = cron.flatMap(j => j.barras.filter(b => b.conflitoDias > 0 && vis.has(b.obra.id)).map(b => ({ jogo: j.jogo.nome, b })));
   const ano = hj.slice(0, 4);
   const aptosAno = ativas.reduce((s, { r }) => s + r.plano.slice(0, r.feitas).filter(x => x.data.startsWith(ano)).reduce((a, x) => a + x.aptos.length, 0), 0);
 
