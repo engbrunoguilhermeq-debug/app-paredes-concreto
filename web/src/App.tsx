@@ -66,7 +66,7 @@ export default function App() {
   return (
     <div className="app">
       <aside className="lateral">
-        <div className="marca"><div className="logo">PC</div><div><b>Paredes de Concreto</b><small>Gestão de ciclos e formas</small></div></div>
+        <div className="marca"><img src="./logo-formapro.svg" alt="FormaPro" /><small>Gestão de paredes de concreto</small></div>
         {menu.map(m => (
           <button key={m.tela} className={`nav ${ativo === m.tela ? 'ativo' : ''}`} onClick={() => ir({ tela: m.tela })}><span>{m.ico}</span>{m.nome}</button>
         ))}

@@ -8,10 +8,10 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon-192.png', 'icon-512.png'],
+      includeAssets: ['icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.svg', 'logo-formapro.svg'],
       manifest: {
-        name: 'Paredes de Concreto',
-        short_name: 'Paredes',
+        name: 'FormaPro',
+        short_name: 'FormaPro',
         description: 'Gestão de ciclos, formas e planejamento de paredes de concreto',
         theme_color: '#0f0f10',
         background_color: '#0f0f10',
@@ -23,7 +23,7 @@ export default defineConfig({
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,png}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,png,svg}'] },
     }),
   ],
 })

@@ -1,7 +1,7 @@
 :root {
   --bg: #0f0f10; --bg2: #18181a; --bg3: #222225; --linha: #2e2e32;
   --txt: #ececec; --txt2: #a3a3a8; --txt3: #6e6e74;
-  --lar: #ff7a1a; --lar2: #ff9a4d; --lar-esc: #3a2412;
+  --lar: #F26B1D; --lar2: #FF8A4C; --lar-esc: #3a2412;
   --ok: #3ecf8e; --alerta: #f5c542; --erro: #ef4444;
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--txt); background: var(--bg); color-scheme: dark;
@@ -15,8 +15,9 @@ h1 { font-size: 22px; } h2 { font-size: 18px; } h3 { font-size: 15px; color: var
 .app { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
 .lateral { background: var(--bg2); border-right: 1px solid var(--linha); padding: 18px 12px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 4px; }
 .marca { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; }
-.marca .logo { width: 34px; height: 34px; border-radius: 8px; background: var(--lar); color: #111; font-weight: 900; display: grid; place-items: center; }
-.marca b { font-size: 15px; } .marca small { display: block; color: var(--txt3); font-size: 11px; }
+.marca { flex-direction: column; align-items: flex-start; gap: 6px; }
+.marca img { display: block; width: 100%; max-width: 180px; height: auto; }
+.marca small { display: block; color: var(--txt3); font-size: 11px; letter-spacing: .04em; }
 .nav { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; color: var(--txt2); cursor: pointer; border: 0; background: none; text-align: left; width: 100%; }
 .nav:hover { background: var(--bg3); color: var(--txt); }
 .nav.ativo { background: var(--lar-esc); color: var(--lar2); font-weight: 600; }
